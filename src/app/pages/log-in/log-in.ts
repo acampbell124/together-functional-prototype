@@ -1,9 +1,10 @@
 import { Component, inject } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { SettingsService } from '../../services/settings.service';
 
 @Component({
   selector: 'app-log-in',
+  imports: [RouterLink],
   templateUrl: './log-in.html',
 })
 export class LogIn {

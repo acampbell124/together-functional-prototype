@@ -113,7 +113,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 }
 .divider { display: flex; align-items: center; gap: 0.75rem; margin: 1.5rem 0; color: var(--together-300); }
 .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--together-200); }
-.small-print { margin-top: auto; padding-top: 2rem; text-align: center; font-size: 1rem; color: var(--together-300); }
+.small-print { text-decoration: underline; margin-top: auto; padding-top: 2rem; text-align: center; font-size: 1rem; color: var(--together-300); }
 
 // ---------- Event list
 .filter-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
@@ -220,3 +220,18 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 // The sticky has to go on the component tags themselves, not the elements inside them.
 app-page-header { display: block; position: sticky; top: 0; z-index: 2; }
 app-bottom-nav { display: block; position: sticky; bottom: 0; z-index: 2; }
+
+
+// ---------- Nav icons
+.bottom-nav a { flex-direction: column; gap: 0.15rem; }
+.nav-icon { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+// ---------- Carer setup and carer view
+.log-in-carer-link { text-align: center; margin-top: 1.25rem; }
+.carer-form { display: flex; flex-direction: column; gap: 0.5rem; }
+.carer-form label { font-weight: 600; margin-top: 0.5rem; }
+.carer-form input, .carer-form select {
+  min-height: 3.5rem; padding: 0 1rem; border: 2px solid var(--together-300); border-radius: 0.6rem;
+  font: 1.125rem Inter, Arial, sans-serif; background: var(--together-50); color: var(--together-800);
+}
+.carer-form .primary-button { margin-top: 0.75rem; }

@@ -1,0 +1,31 @@
+<div class="screen">
+  <app-page-header title="Set up for someone you care for" backLink="/" />
+
+  <main class="screen-body">
+    <p>You can set up Together for a family member or friend and help them find events.</p>
+
+    <form class="carer-form" (submit)="$event.preventDefault(); createAccount(theirName.value)">
+      <label for="your-name">Your name</label>
+      <input id="your-name" type="text" placeholder="e.g. Sarah" autocomplete="name">
+
+      <label for="your-phone">Your phone number</label>
+      <input id="your-phone" type="tel" placeholder="e.g. 07700 900456" autocomplete="tel">
+
+      <label for="their-name">Their name</label>
+      <input id="their-name" #theirName type="text" placeholder="e.g. Margaret">
+
+      <label for="their-phone">Their phone number (for reminder calls)</label>
+      <input id="their-phone" type="tel" placeholder="e.g. 07700 900123">
+
+      <label for="relationship">How do you know them?</label>
+      <select id="relationship">
+        @for (relationship of relationships; track relationship) {
+          <option>{{ relationship }}</option>
+        }
+      </select>
+
+      <p class="help-text">They'll get a welcome phone call explaining the app.</p>
+      <button type="submit" class="primary-button">Create their account</button>
+    </form>
+  </main>
+</div>

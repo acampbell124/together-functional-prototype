@@ -1,0 +1,35 @@
+<div class="screen">
+  <app-page-header [title]="displayName() + &quot;'s events&quot;" [showLogo]="true" />
+
+  <main class="screen-body">
+    <p class="muted">You can see what {{ displayName() }} has planned.</p>
+
+    @for (item of calendarService.savedEvents(); track item.entry.eventId) {
+      <article class="calendar-card">
+        <h2>{{ item.communityEvent!.title }}</h2>
+        <p class="muted">{{ item.communityEvent!.shortDate }} · {{ item.communityEvent!.time }}</p>
+        <p class="muted">{{ item.communityEvent!.location }}</p>
+        <p><strong>{{ item.entry.friendName ? 'Going with ' + item.entry.friendName : 'Going alone' }}</strong></p>
+        <p class="muted">Reminder: {{ reminderLabels[item.entry.reminder] }}</p>
+      </article>
+    }
+
+    @for (communityEvent of notBookedEvents(); track communityEvent.id) {
+      <article class="calendar-card">
+        <h2>{{ communityEvent.title }}</h2>
+        <p class="muted">{{ communityEvent.shortDate }} · {{ communityEvent.time }}</p>
+        <p class="muted">{{ communityEvent.location }}</p>
+        <p class="muted">Not booked yet</p>
+        @if (suggestedEventIds().includes(communityEvent.id)) {
+          <p class="confirmation" role="status">&#10003; Suggested to {{ displayName() }}</p>
+        } @else {
+          <button type="button" class="secondary-button" (click)="suggest(communityEvent.id)">
+            Suggest this to {{ displayName() }}
+          </button>
+        }
+      </article>
+    }
+
+    <a class="text-link" routerLink="/">Sign out</a>
+  </main>
+</div>
