@@ -1,0 +1,27 @@
+<div class="screen">
+  <app-page-header title="My calendar" />
+
+  <main class="screen-body">
+    @if (addedEvent(); as addedEvent) {
+      <p class="confirmation" role="status">&#10003; {{ addedEvent.title }} added to your calendar</p>
+    }
+
+    @for (item of calendarService.savedEvents(); track item.entry.eventId) {
+      <article class="calendar-card">
+        <h2>{{ item.communityEvent!.title }}</h2>
+        <p class="muted">{{ item.communityEvent!.shortDate }} · {{ item.communityEvent!.time }}</p>
+        <p class="muted">{{ item.communityEvent!.location }}</p>
+        <p><strong>{{ item.entry.friendName ? 'Going with ' + item.entry.friendName : 'Going alone' }}</strong></p>
+        <div class="reminder-row">
+          <span>Reminder: <strong>{{ reminderLabels[item.entry.reminder] }}</strong></span>
+          <button type="button" class="text-link-button" (click)="calendarService.changeReminder(item.entry.eventId)">Change</button>
+        </div>
+        <button type="button" class="secondary-button" (click)="calendarService.removeFromCalendar(item.entry.eventId)">Remove</button>
+      </article>
+    } @empty {
+      <p>No events yet. Find one on the Events tab.</p>
+    }
+  </main>
+
+  <app-bottom-nav />
+</div>

@@ -1,0 +1,37 @@
+<div class="screen">
+  <app-page-header title="Events near you in Belfast" greeting="Hi Margaret" [showLogo]="true" [showHelp]="true" />
+
+  <main class="screen-body">
+    <div class="filter-chips" role="group" aria-label="Filter events">
+      @for (filter of filters; track filter.value) {
+        <button
+          type="button"
+          class="chip"
+          [class.chip-selected]="selectedFilter() === filter.value"
+          [attr.aria-pressed]="selectedFilter() === filter.value"
+          (click)="selectedFilter.set(filter.value)">
+          {{ filter.label }}
+        </button>
+      }
+    </div>
+
+    @for (communityEvent of visibleEvents(); track communityEvent.id) {
+      <a class="event-card" [routerLink]="['/events', communityEvent.id]">
+        <div class="event-photo" [style.background-image]="'url(' + communityEvent.image + ')'" aria-hidden="true"></div>
+        <div class="event-card-body">
+          <h2>{{ communityEvent.title }}</h2>
+          <p class="muted">{{ communityEvent.shortDate }} · {{ communityEvent.time }}</p>
+          <p class="muted">{{ communityEvent.location }}</p>
+          <div class="event-card-footer">
+            <strong>{{ communityEvent.goingCount }} people going</strong>
+            <span class="badge">{{ communityEvent.price }}</span>
+          </div>
+        </div>
+      </a>
+    } @empty {
+      <p>No events match this filter yet.</p>
+    }
+  </main>
+
+  <app-bottom-nav />
+</div>

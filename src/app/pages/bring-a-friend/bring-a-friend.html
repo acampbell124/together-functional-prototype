@@ -1,0 +1,30 @@
+<div class="screen">
+  <app-page-header title="Bring a friend" [backLink]="'/events/' + id()" />
+
+  <main class="screen-body">
+    @if (communityEvent(); as communityEvent) {
+      <p class="muted">{{ communityEvent.title }} · {{ communityEvent.shortDate }}</p>
+    }
+
+    <h2>Your friends</h2>
+    <div class="friend-list" role="radiogroup" aria-label="Choose a friend">
+      @for (friend of friends; track friend.name) {
+        <button
+          type="button"
+          role="radio"
+          class="friend-option"
+          [class.friend-selected]="selectedFriend() === friend.name"
+          [attr.aria-checked]="selectedFriend() === friend.name"
+          (click)="selectedFriend.set(friend.name)">
+          <span class="avatar" aria-hidden="true">{{ friend.name.charAt(0) }}</span>
+          <span class="friend-name">{{ friend.name }} – {{ friend.relationship }}</span>
+          <span class="radio-dot" aria-hidden="true"></span>
+        </button>
+      }
+    </div>
+
+    <p class="help-text">We'll text them the event details and you'll both get a reminder.</p>
+    <button type="button" class="primary-button" (click)="sendInvite()">Send invite</button>
+    <button type="button" class="text-link-button" (click)="goAlone()">I'll go on my own this time</button>
+  </main>
+</div>

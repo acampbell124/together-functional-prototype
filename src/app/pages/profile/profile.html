@@ -1,0 +1,55 @@
+<div class="screen">
+  <app-page-header title="My profile" />
+
+  <main class="screen-body">
+    <section class="profile-card">
+      <span class="avatar avatar-large" aria-hidden="true">MB</span>
+      <div>
+        <p><strong>Margaret Brown</strong></p>
+        <p class="muted">07700 900123</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>My friends</h2>
+      @for (friend of friends; track friend.name) {
+        <p>{{ friend.name }} – {{ friend.relationship }}</p>
+      }
+    </section>
+
+    <section>
+      <h2>Reminders</h2>
+      <div class="toggle-row">
+        <span id="call-label">Phone call reminder</span>
+        <button type="button" role="switch" class="toggle" aria-labelledby="call-label"
+          [attr.aria-checked]="phoneCallReminders()" (click)="phoneCallReminders.set(!phoneCallReminders())"></button>
+      </div>
+      <div class="toggle-row">
+        <span id="text-label">Text message reminder</span>
+        <button type="button" role="switch" class="toggle" aria-labelledby="text-label"
+          [attr.aria-checked]="textReminders()" (click)="textReminders.set(!textReminders())"></button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Text size</h2>
+      <div class="segmented" role="radiogroup" aria-label="Text size">
+        @for (size of textSizes; track size.value) {
+          <button type="button" role="radio"
+            [attr.aria-checked]="settings.textSize() === size.value"
+            [class.segment-selected]="settings.textSize() === size.value"
+            (click)="settings.textSize.set(size.value)">{{ size.label }}</button>
+        }
+      </div>
+    </section>
+
+    <section class="info-box">
+      <h2>Need help?</h2>
+      <button type="button" class="primary-button" (click)="settings.helpDialogOpen.set(true)">Call our helpline</button>
+    </section>
+
+    <a class="secondary-button" routerLink="/">Sign out</a>
+  </main>
+
+  <app-bottom-nav />
+</div>

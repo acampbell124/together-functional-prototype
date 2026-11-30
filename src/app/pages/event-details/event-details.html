@@ -1,0 +1,67 @@
+<div class="screen">
+  @if (communityEvent(); as communityEvent) {
+    <app-page-header [title]="communityEvent.title" backLink="/events" />
+
+    <main class="screen-body screen-body-flush">
+      <div class="event-photo event-photo-large" [style.background-image]="'url(' + communityEvent.image + ')'" aria-hidden="true"></div>
+
+      <div class="screen-content">
+        <div class="badge-row">
+          <span class="badge">{{ communityEvent.price }}</span>
+          <span class="badge">{{ communityEvent.goingCount }} people going</span>
+        </div>
+
+        <section>
+          <h2>When</h2>
+          <p>{{ communityEvent.fullDate }}</p>
+          <p>{{ communityEvent.time }}</p>
+        </section>
+
+        <section>
+          <h2>Where</h2>
+          <p>{{ communityEvent.address }}</p>
+          <div class="map-placeholder" aria-hidden="true"><span class="map-pin"></span></div>
+          <a class="secondary-button" [href]="mapsLink(communityEvent.address)" target="_blank" rel="noopener">Open in Maps</a>
+        </section>
+
+        <section class="info-box">
+          <h2>What happens</h2>
+          <p>{{ communityEvent.description }}</p>
+        </section>
+
+        <section class="leader">
+          <span class="avatar" aria-hidden="true">{{ communityEvent.leader.charAt(0) }}</span>
+          <div>
+            <p class="muted">Led by</p>
+            <p><strong>{{ communityEvent.leader }}</strong></p>
+          </div>
+        </section>
+
+        @if (communityEvent.moreInfoUrl) {
+          <a class="text-link" [href]="communityEvent.moreInfoUrl" target="_blank" rel="noopener">More info on the venue website</a>
+        }
+
+        <section>
+          <h2>How should we remind you?</h2>
+          <div class="segmented" role="radiogroup" aria-label="Reminder">
+            @for (option of reminderOptions; track option[0]) {
+              <button
+                type="button"
+                role="radio"
+                [attr.aria-checked]="selectedReminder() === option[0]"
+                [class.segment-selected]="selectedReminder() === option[0]"
+                (click)="selectedReminder.set(option[0])">
+                {{ option[1] }}
+              </button>
+            }
+          </div>
+        </section>
+
+        <button type="button" class="secondary-button" (click)="bringAFriend()">Bring a friend</button>
+        <button type="button" class="primary-button" (click)="addToCalendar()">Add to calendar</button>
+      </div>
+    </main>
+  } @else {
+    <app-page-header title="Event not found" backLink="/events" />
+  }
+</div>

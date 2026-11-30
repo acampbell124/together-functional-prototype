@@ -1,9 +1,34 @@
-<header>
-  <h1>Together</h1>
-  <p>Find friendly events near you</p>
-</header>
+<div class="phone">
+  <router-outlet />
 
-<main>
-  <app-event-list />
-  <app-my-calendar />
-</main>
+  <!-- Text size pop-up (opened from the "Aa Text size" button on every screen) -->
+  @if (settings.textSizeDialogOpen()) {
+    <div class="dialog-backdrop">
+      <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="text-size-title">
+        <h2 id="text-size-title">Text size</h2>
+        <p>Choose a comfortable reading size.</p>
+        <div class="segmented" role="radiogroup" aria-label="Text size">
+          @for (size of textSizes; track size.value) {
+            <button type="button" role="radio"
+              [attr.aria-checked]="settings.textSize() === size.value"
+              [class.segment-selected]="settings.textSize() === size.value"
+              (click)="settings.textSize.set(size.value)">{{ size.label }}</button>
+          }
+        </div>
+        <button type="button" class="primary-button" (click)="settings.textSizeDialogOpen.set(false)">Done</button>
+      </div>
+    </div>
+  }
+
+  <!-- Helpline pop-up (opened from "Need help?") -->
+  @if (settings.helpDialogOpen()) {
+    <div class="dialog-backdrop">
+      <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="help-title">
+        <h2 id="help-title">Need help?</h2>
+        <p>Talk to someone from our team. This prototype does not make a real call.</p>
+        <button type="button" class="primary-button" (click)="settings.helpDialogOpen.set(false)">Call our helpline</button>
+        <button type="button" class="secondary-button" (click)="settings.helpDialogOpen.set(false)">Close</button>
+      </div>
+    </div>
+  }
+</div>

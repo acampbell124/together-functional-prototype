@@ -1,0 +1,23 @@
+<div class="screen log-in">
+  <div class="log-in-top-row">
+    <button type="button" class="outline-small-button" (click)="settings.textSizeDialogOpen.set(true)">Aa Text size</button>
+  </div>
+
+  <div class="log-in-brand">
+    <span class="logo-circles logo-circles-large" aria-hidden="true"><span></span><span></span></span>
+    <span class="log-in-name">Together</span>
+  </div>
+  <p class="log-in-welcome">Hi there! Let's find friendly events near you.</p>
+
+  <form class="log-in-form" (submit)="$event.preventDefault(); logIn()">
+    <label for="phone">Your phone number</label>
+    <input id="phone" type="tel" placeholder="e.g. 07700 900123" autocomplete="tel">
+    <button type="submit" class="primary-button">Send me a code</button>
+    <p class="help-text">We'll text you a code, so there's no password to remember.</p>
+  </form>
+
+  <div class="divider"><span>or</span></div>
+  <button type="button" class="secondary-button" (click)="logIn()">Use my email instead</button>
+
+  <p class="small-print">Privacy policy · Terms of use</p>
+</div>

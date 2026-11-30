@@ -7,56 +7,211 @@
   }
 }
 
+// All sizes use rem so the Text size setting scales everything
+* { box-sizing: border-box; }
+
 body {
   margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 18px;
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  font-size: 1.125rem;
   line-height: 1.5;
   color: var(--together-800);
-  background: var(--together-50);
+  background: #e9e7ef;
 }
 
-header {
+h1, h2, p { margin: 0; }
+h2 { font-size: 1.25rem; margin-bottom: 0.25rem; }
+.muted { color: var(--together-300); font-size: 1rem; }
+
+// Phone-width column, centred on a laptop screen
+.phone {
+  max-width: 430px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--together-50);
+  position: relative;
+}
+
+.screen { display: flex; flex-direction: column; min-height: 100vh; }
+.screen-body { flex: 1; padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem; }
+.screen-body-flush { padding: 0; }
+.screen-content { padding: 1.25rem; display: flex; flex-direction: column; gap: 1.25rem; }
+
+// ---------- Header
+.page-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
   background: var(--together-500);
   color: var(--together-900);
-  padding: 16px 24px;
+  padding: 1rem 1.25rem 1.25rem;
 }
-
-header h1 { margin: 0; font-size: 28px; }
-header p { margin: 0; }
-
-main {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 32px;
-  padding: 24px;
-}
-
-h2 { font-size: 24px; }
-
-.card {
-  background: var(--together-100);
-  border: 1px solid var(--together-200);
-  border-radius: 8px;
-  padding: 16px;
-  margin-bottom: 16px;
-}
-
-.card h3 { margin: 0 0 8px; font-size: 22px; }
-.card p { margin: 0 0 4px; color: var(--together-300); font-size: 16px; }
-
-button {
-  min-height: 48px;
-  width: 100%;
-  margin-top: 12px;
-  border-radius: 8px;
-  font-size: 18px;
-  font-weight: 600;
+.page-header h1 { font-size: 1.6rem; line-height: 1.25; }
+.header-greeting-row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-top: 0.5rem; }
+.header-greeting { font-size: 1.125rem; }
+.header-top-row { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
+.header-spacer { flex: 1; }
+.header-button {
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  border: 2px solid var(--together-900);
+  border-radius: 0.6rem;
+  background: transparent;
+  color: var(--together-900);
+  font: 600 1rem Inter, Arial, sans-serif;
+  text-decoration: none;
   cursor: pointer;
+  white-space: nowrap;
+}
+.header-button-light { background: var(--together-900); color: var(--together-500); }
+.logo-badge {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  background: var(--together-900); color: var(--together-500);
+  border-radius: 0.6rem; padding: 0.35rem 0.6rem; font-weight: 700;
 }
 
-.primary { background: var(--together-500); color: var(--together-900); border: none; }
-.primary:hover { background: var(--together-400); }
-.secondary { background: var(--together-50); color: var(--together-500); border: 2px solid var(--together-500); }
+// Two overlapping circles logo
+.logo-circles { display: inline-flex; }
+.logo-circles span { width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--together-500); opacity: 0.9; }
+.logo-circles span + span { background: var(--together-700); margin-left: -0.45rem; }
+.logo-circles-large span { width: 2.5rem; height: 2.5rem; }
+.logo-circles-large span + span { margin-left: -0.9rem; }
 
-.confirmation { color: var(--together-600) !important; font-weight: 600; margin-top: 12px !important; }
+// ---------- Buttons and links
+.primary-button, .secondary-button {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; min-height: 3.25rem; border-radius: 0.6rem;
+  font: 600 1.125rem Inter, Arial, sans-serif; text-decoration: none; cursor: pointer;
+}
+.primary-button { background: var(--together-500); color: var(--together-900); border: none; }
+.primary-button:hover { background: var(--together-400); }
+.secondary-button { background: var(--together-50); color: var(--together-500); border: 2px solid var(--together-500); }
+.outline-small-button {
+  min-height: 2.75rem; padding: 0 0.75rem; border: 2px solid var(--together-500); border-radius: 0.6rem;
+  background: var(--together-50); color: var(--together-500); font: 600 1rem Inter, Arial, sans-serif; cursor: pointer;
+}
+.text-link, .text-link-button {
+  color: var(--together-500); font-weight: 600; font-size: 1.125rem; text-decoration: underline;
+  background: none; border: none; padding: 0.5rem 0; cursor: pointer; text-align: left; font-family: inherit;
+}
+.help-text { color: var(--together-300); font-size: 1rem; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--together-600); outline-offset: 2px; }
+
+// ---------- Log In
+.log-in { padding: 1.25rem 1.5rem 2rem; gap: 0; }
+.log-in-top-row { display: flex; justify-content: flex-end; }
+.log-in-brand { display: flex; align-items: center; justify-content: center; gap: 0.6rem; margin-top: 2.5rem; }
+.log-in-name { font-size: 2rem; font-weight: 700; color: var(--together-500); }
+.log-in-welcome { text-align: center; font-weight: 600; font-size: 1.25rem; color: var(--together-500); margin-top: 0.75rem; }
+.log-in-form { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 2.5rem; }
+.log-in-form label { font-weight: 600; }
+.log-in-form input {
+  min-height: 3.5rem; padding: 0 1rem; border: 2px solid var(--together-300); border-radius: 0.6rem;
+  font: 1.125rem Inter, Arial, sans-serif;
+}
+.divider { display: flex; align-items: center; gap: 0.75rem; margin: 1.5rem 0; color: var(--together-300); }
+.divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--together-200); }
+.small-print { margin-top: auto; padding-top: 2rem; text-align: center; font-size: 1rem; color: var(--together-300); }
+
+// ---------- Event list
+.filter-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chip {
+  min-height: 2.75rem; padding: 0 1rem; border-radius: 1.4rem; border: 2px solid var(--together-500);
+  background: var(--together-50); color: var(--together-500); font: 600 1rem Inter, Arial, sans-serif; cursor: pointer;
+}
+.chip-selected { background: var(--together-500); color: var(--together-900); }
+.event-card {
+  display: block; border: 1px solid var(--together-200); border-radius: 0.75rem; overflow: hidden;
+  background: var(--together-100); color: inherit; text-decoration: none;
+}
+.event-card-body { padding: 0.9rem 1rem 1rem; display: flex; flex-direction: column; gap: 0.2rem; }
+.event-card-body h2 { font-size: 1.375rem; }
+.event-card-footer { display: flex; justify-content: space-between; align-items: center; font-size: 1rem; }
+// Photo: put images in public/images (see README); the lavender colour shows if a photo is missing
+.event-photo { height: 7rem; background-color: var(--together-200); background-size: cover; background-position: center; }
+.event-photo-large { height: 11rem; }
+.badge {
+  display: inline-block; border: 1px solid var(--together-600); color: var(--together-600);
+  border-radius: 0.5rem; padding: 0.1rem 0.6rem; font-size: 1rem; font-weight: 600; background: var(--together-50);
+}
+.badge-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+// ---------- Event details
+.map-placeholder {
+  height: 8.5rem; border-radius: 0.75rem; margin: 0.6rem 0;
+  background:
+    linear-gradient(100deg, transparent 47%, #f7f7f7 47%, #f7f7f7 53%, transparent 53%),
+    linear-gradient(20deg, transparent 45%, #f7f7f7 45%, #f7f7f7 51%, transparent 51%),
+    #e6e6e6;
+  display: flex; align-items: center; justify-content: center;
+}
+.map-pin { width: 1.6rem; height: 1.6rem; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--together-500); }
+.info-box { background: var(--together-100); border: 1px solid var(--together-200); border-radius: 0.75rem; padding: 1rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.leader { display: flex; align-items: center; gap: 0.75rem; }
+.avatar {
+  width: 3rem; height: 3rem; border-radius: 50%; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--together-500); color: var(--together-900); font-weight: 700;
+}
+.avatar-large { width: 4rem; height: 4rem; }
+.segmented { display: flex; gap: 0.5rem; }
+.segmented button {
+  flex: 1; min-height: 3rem; border: 2px solid var(--together-500); border-radius: 0.6rem;
+  background: var(--together-50); color: var(--together-500); font: 600 1rem Inter, Arial, sans-serif; cursor: pointer;
+}
+.segmented .segment-selected { background: var(--together-500); color: var(--together-900); }
+
+// ---------- Bring a friend
+.friend-list { display: flex; flex-direction: column; gap: 0.75rem; }
+.friend-option {
+  display: flex; align-items: center; gap: 0.75rem; width: 100%; padding: 0.75rem 1rem; min-height: 4rem;
+  border: 2px solid var(--together-200); border-radius: 0.75rem; background: var(--together-100);
+  font: 1.125rem Inter, Arial, sans-serif; color: inherit; cursor: pointer; text-align: left;
+}
+.friend-selected { border-color: var(--together-500); }
+.friend-name { flex: 1; }
+.radio-dot { width: 1.4rem; height: 1.4rem; border-radius: 50%; border: 2px solid var(--together-500); }
+.friend-selected .radio-dot { background: radial-gradient(var(--together-500) 45%, transparent 50%); }
+
+// ---------- My calendar
+.confirmation { color: var(--together-600); font-weight: 600; }
+.calendar-card { border: 1px solid var(--together-200); border-radius: 0.75rem; background: var(--together-100); padding: 1rem; display: flex; flex-direction: column; gap: 0.3rem; }
+.calendar-card h2 { font-size: 1.375rem; }
+.reminder-row { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--together-200); margin-top: 0.4rem; padding-top: 0.4rem; font-size: 1rem; }
+
+// ---------- Profile
+.profile-card { display: flex; align-items: center; gap: 1rem; background: var(--together-100); border: 1px solid var(--together-200); border-radius: 0.75rem; padding: 1rem; }
+.toggle-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 3rem; }
+.toggle {
+  width: 3.75rem; height: 2.1rem; border-radius: 1.1rem; border: 2px solid var(--together-800);
+  background: var(--together-50); position: relative; cursor: pointer; flex-shrink: 0;
+}
+.toggle::after {
+  content: ''; position: absolute; top: 0.2rem; left: 0.2rem; width: 1.4rem; height: 1.4rem;
+  border-radius: 50%; background: var(--together-800);
+}
+.toggle[aria-checked='true'] { background: var(--together-500); border-color: var(--together-500); }
+.toggle[aria-checked='true']::after { left: auto; right: 0.2rem; background: var(--together-900); }
+
+// ---------- Bottom navigation
+.bottom-nav {
+  position: sticky; bottom: 0; z-index: 2; display: flex; background: var(--together-50);
+  border-top: 1px solid var(--together-200);
+}
+.bottom-nav a {
+  flex: 1; min-height: 4.5rem; display: flex; align-items: center; justify-content: center;
+  color: var(--together-300); text-decoration: none; font-size: 1rem; border-top: 4px solid transparent;
+}
+.bottom-nav a.active { color: var(--together-500); font-weight: 700; border-top-color: var(--together-500); }
+
+// ---------- Pop-ups
+.dialog-backdrop {
+  position: fixed; inset: 0; z-index: 10; background: rgba(0, 0, 0, 0.45);
+  display: flex; align-items: center; justify-content: center; padding: 1.5rem;
+}
+.dialog {
+  width: 100%; max-width: 22rem; background: var(--together-50); border-radius: 0.9rem;
+  padding: 1.5rem; display: flex; flex-direction: column; gap: 0.9rem;
+}
