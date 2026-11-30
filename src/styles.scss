@@ -16,7 +16,7 @@ body {
   font-size: 1.125rem;
   line-height: 1.5;
   color: var(--together-800);
-  background: #e9e7ef;
+  background: var(--together-A100);
 }
 
 h1, h2, p { margin: 0; }
@@ -142,9 +142,9 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .map-placeholder {
   height: 8.5rem; border-radius: 0.75rem; margin: 0.6rem 0;
   background:
-    linear-gradient(100deg, transparent 47%, #f7f7f7 47%, #f7f7f7 53%, transparent 53%),
-    linear-gradient(20deg, transparent 45%, #f7f7f7 45%, #f7f7f7 51%, transparent 51%),
-    #e6e6e6;
+    linear-gradient(100deg, transparent 47%, var(--together-A300) 47%, var(--together-A300) 53%, transparent 53%),
+    linear-gradient(20deg, transparent 45%, var(--together-A300) 45%, var(--together-A300) 51%, transparent 51%),
+    var(--together-A200);
   display: flex; align-items: center; justify-content: center;
 }
 .map-pin { width: 1.6rem; height: 1.6rem; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--together-500); }
@@ -208,7 +208,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 
 // ---------- Pop-ups
 .dialog-backdrop {
-  position: fixed; inset: 0; z-index: 10; background: rgba(0, 0, 0, 0.45);
+  position: fixed; inset: 0; z-index: 10; background: var(--together-A400);
   display: flex; align-items: center; justify-content: center; padding: 1.5rem;
 }
 .dialog {
