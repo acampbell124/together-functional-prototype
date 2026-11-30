@@ -1,0 +1,62 @@
+@use 'styles/together-palette' as palette;
+
+// Turn the palette into CSS variables, e.g. --together-500
+:root {
+  @each $key, $colour in palette.$together-palette {
+    --together-#{$key}: #{$colour};
+  }
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--together-800);
+  background: var(--together-50);
+}
+
+header {
+  background: var(--together-500);
+  color: var(--together-900);
+  padding: 16px 24px;
+}
+
+header h1 { margin: 0; font-size: 28px; }
+header p { margin: 0; }
+
+main {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 32px;
+  padding: 24px;
+}
+
+h2 { font-size: 24px; }
+
+.card {
+  background: var(--together-100);
+  border: 1px solid var(--together-200);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.card h3 { margin: 0 0 8px; font-size: 22px; }
+.card p { margin: 0 0 4px; color: var(--together-300); font-size: 16px; }
+
+button {
+  min-height: 48px;
+  width: 100%;
+  margin-top: 12px;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary { background: var(--together-500); color: var(--together-900); border: none; }
+.primary:hover { background: var(--together-400); }
+.secondary { background: var(--together-50); color: var(--together-500); border: 2px solid var(--together-500); }
+
+.confirmation { color: var(--together-600) !important; font-weight: 600; margin-top: 12px !important; }

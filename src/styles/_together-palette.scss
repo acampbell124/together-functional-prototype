@@ -1,0 +1,28 @@
+/*
+  Together colour palette: Teal & Purple (chosen by team vote after the Funky play).
+  Every text colour passes WCAG AA contrast (at least 4.5:1) on the background it is used on.
+  Change colours here only; the rest of the app reads them as CSS variables (--together-<key>).
+*/
+
+$together-palette: (
+  50: #ffffff,
+  // Content Background- All screen backgrounds
+  100: #f4f1fa,
+  // Card Lavender- Event cards and info boxes
+  200: #dcd3ee,
+  // Card Border- Card outlines and dividers only (decorative, not for input fields)
+  300: #4a4a4a,
+  // Secondary Grey- Dates, places, help text and input field borders
+  400: #00564b,
+  // Hover Teal- Buttons and links in hover or active state
+  500: #00695c,
+  // Theme Colour- Header, action buttons, links, selected tab
+  600: #6b4fa0,
+  // Accent Purple- Confirmation messages and badges
+  700: #8e6ccf,
+  // Logo Purple- Logo circle only (decorative, never for text)
+  800: #1f2a2e,
+  // Text- All main text and headings
+  900: #ffffff,
+  // Text On Theme- Text and icons on teal headers and buttons
+);

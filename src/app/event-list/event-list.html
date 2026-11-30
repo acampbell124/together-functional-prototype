@@ -1,0 +1,18 @@
+<section>
+  <h2>Events near you</h2>
+
+  @for (communityEvent of eventService.events(); track communityEvent.id) {
+    <article class="card">
+      <h3>{{ communityEvent.title }}</h3>
+      <p>{{ communityEvent.location }}</p>
+      <p>{{ communityEvent.date | date: 'EEE d MMM, h:mm a' }}</p>
+      <p>Getting there: {{ communityEvent.travel }}</p>
+
+      @if (eventService.isSaved(communityEvent.id)) {
+        <p class="confirmation">&#10003; In your calendar</p>
+      } @else {
+        <button class="primary" (click)="eventService.addToCalendar(communityEvent.id)">Add to calendar</button>
+      }
+    </article>
+  }
+</section>
