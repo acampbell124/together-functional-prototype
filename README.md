@@ -16,6 +16,13 @@ npm start
 ```
 Then open http://localhost:4200
 
+## Links
+
+- **Live app:** https://acampbell124.github.io/together-functional-prototype/
+- **Source code:** https://github.com/acampbell124/together-functional-prototype
+- **Download the code (zip):** https://github.com/acampbell124/together-functional-prototype/archive/refs/heads/main.zip
+- **Open in StackBlitz (no install):** https://stackblitz.com/github/acampbell124/together-functional-prototype
+
 ## The flow (same as the Figma prototype)
 
 Log In → Events near you → Event details → Bring a friend → My calendar → Profile
