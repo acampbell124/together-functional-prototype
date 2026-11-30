@@ -215,3 +215,8 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
   width: 100%; max-width: 22rem; background: var(--together-50); border-radius: 0.9rem;
   padding: 1.5rem; display: flex; flex-direction: column; gap: 0.9rem;
 }
+
+// Keep the header at the top and the nav at the bottom while the page scrolls.
+// The sticky has to go on the component tags themselves, not the elements inside them.
+app-page-header { display: block; position: sticky; top: 0; z-index: 2; }
+app-bottom-nav { display: block; position: sticky; bottom: 0; z-index: 2; }
