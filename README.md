@@ -32,12 +32,13 @@ Log In → Events near you → Event details → Bring a friend → My calendar 
 | Log In | "Send me a code" or "Use my email instead" goes to the events (no real code is sent) |
 | Events near you | Event cards with date, place, price and people going; filter chips (All, Coffee & chat, Walking, Quizzes, Free) |
 | Event details | When, where, Open in Maps (real Google Maps link), what happens, who leads it, reminder choice |
-| Bring a friend | Choose Mary or John and send an invite, or go on your own |
+| Bring a friend | Choose a friend and send an invite, or go on your own; "Invite someone new" adds a friend |
 | My calendar | Saved events with who you're going with and the reminder; Change reminder; Remove |
-| Profile | Friends, reminder switches, text size, helpline, sign out |
+| Profile | Friends (with "Add a friend"), reminder switches, text size, helpline, sign out |
 | Every screen | "Aa Text size" pop-up: A / A+ / A++ makes all text bigger and is remembered |
+| Adding new friends | "Add a friend" pop-up (name and phone number; tap the fields to fill in Sarah for the demo). Added friends are saved in localStorage, show on Bring a friend and Profile, and start from the sample friends Mary and John |
 
-Not coded (Figma only): carer setup and carer view, adding new friends, calendar sharing.
+Not coded (Figma only): carer setup and carer view, calendar sharing.
 
 ## User stories (from Play 6: User Stories + estimating)
 
@@ -61,6 +62,7 @@ Not coded (Figma only): carer setup and carer view, adding new friends, calendar
 | `src/app/shared/` | The header and bottom navigation used on every screen |
 | `src/app/services/event.service.ts` | The list of events |
 | `src/app/services/calendar.service.ts` | My calendar: add, remove, change reminder, saved in localStorage |
+| `src/app/services/friend.service.ts` | My friends: add a friend, saved in localStorage (starts with Mary and John) |
 | `src/app/services/settings.service.ts` | Text size (saved) and the pop-ups |
 | `src/app/data/` | Sample events and friends (same as the Figma prototype) |
 | `src/styles/_together-palette.scss` | The Together colour palette (Teal & Purple), one colour per role |

@@ -172,6 +172,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 }
 .friend-selected { border-color: var(--together-500); }
 .friend-name { flex: 1; }
+.button-icon { width: 1.4rem; height: 1.4rem; margin-right: 0.5rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
 .radio-dot { width: 1.4rem; height: 1.4rem; border-radius: 50%; border: 2px solid var(--together-500); }
 .friend-selected .radio-dot { background: radial-gradient(var(--together-500) 45%, transparent 50%); }
 
@@ -183,6 +184,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 
 // ---------- Profile
 .profile-card { display: flex; align-items: center; gap: 1rem; background: var(--together-100); border: 1px solid var(--together-200); border-radius: 0.75rem; padding: 1rem; }
+.add-friend-button { align-self: flex-start; margin-top: 0.5rem; }
 .toggle-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 3rem; }
 .toggle {
   width: 3.75rem; height: 2.1rem; border-radius: 1.1rem; border: 2px solid var(--together-800);
@@ -235,3 +237,14 @@ app-bottom-nav { display: block; position: sticky; bottom: 0; z-index: 2; }
   font: 1.125rem Inter, Arial, sans-serif; background: var(--together-50); color: var(--together-800);
 }
 .carer-form .primary-button { margin-top: 0.75rem; }
+
+// ---------- Add a friend pop-up
+.dialog-form { display: flex; flex-direction: column; gap: 0.5rem; }
+.dialog-form label { font-weight: 600; }
+.dialog-form input {
+  min-height: 3.5rem; padding: 0 1rem; border: 2px solid var(--together-300); border-radius: 0.6rem;
+  font: 1.125rem Inter, Arial, sans-serif; background: var(--together-50); color: var(--together-800);
+  margin-bottom: 0.5rem;
+}
+.dialog-form .primary-button { margin-top: 0.5rem; }
+.form-error { color: var(--together-600); font-weight: 600; font-size: 1rem; }

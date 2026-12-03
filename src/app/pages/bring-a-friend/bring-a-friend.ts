@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { EventService } from '../../services/event.service';
 import { CalendarService } from '../../services/calendar.service';
 import { ReminderType } from '../../models/calendar-entry';
-import { FRIENDS } from '../../data/friends';
+import { FriendService } from '../../services/friend.service';
 import { PageHeader } from '../../shared/page-header/page-header';
 
 @Component({
@@ -18,9 +18,9 @@ export class BringAFriend {
   private readonly router = inject(Router);
   private readonly eventService = inject(EventService);
   private readonly calendarService = inject(CalendarService);
+  protected readonly friendService = inject(FriendService);
 
-  protected readonly friends = FRIENDS;
-  protected readonly selectedFriend = signal(FRIENDS[0].name);
+  protected readonly selectedFriend = signal(this.friendService.friends()[0]?.name ?? null);
   protected readonly communityEvent = computed(() => this.eventService.getEvent(Number(this.id())));
 
   sendInvite(): void {

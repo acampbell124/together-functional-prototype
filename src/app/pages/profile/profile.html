@@ -12,9 +12,10 @@
 
     <section>
       <h2>My friends</h2>
-      @for (friend of friends; track friend.name) {
+      @for (friend of friendService.friends(); track $index) {
         <p>{{ friend.name }} – {{ friend.relationship }}</p>
       }
+      <button type="button" class="outline-small-button add-friend-button" (click)="friendService.addFriendDialogOpen.set(true)">Add a friend</button>
     </section>
 
     <section>

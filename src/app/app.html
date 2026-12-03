@@ -31,4 +31,32 @@
       </div>
     </div>
   }
+
+  <!-- Add a friend pop-up (opened from "Invite someone new" on Bring a friend, and from Profile) -->
+  @if (friendService.addFriendDialogOpen()) {
+    <div class="dialog-backdrop" (keydown.escape)="closeAddFriendDialog()">
+      <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="add-friend-title" aria-describedby="add-friend-help">
+        <h2 id="add-friend-title">Add a friend</h2>
+        <p id="add-friend-help">Tap the fields to try adding Sarah in this demo.</p>
+        <form class="dialog-form" (submit)="$event.preventDefault(); saveFriend()">
+          <label for="friend-name">Name</label>
+          <input id="friend-name" #friendNameInput type="text" placeholder="Tap to enter Sarah" autocomplete="off"
+            [value]="newFriendName()" (input)="newFriendName.set(friendNameInput.value); showNameMissing.set(false)"
+            (click)="fillDemoName()" [attr.aria-invalid]="showNameMissing()"
+            [attr.aria-describedby]="showNameMissing() ? 'friend-name-missing' : null">
+          @if (showNameMissing()) {
+            <p id="friend-name-missing" class="form-error" role="alert">Please enter your friend's name.</p>
+          }
+
+          <label for="friend-phone">Phone number</label>
+          <input id="friend-phone" #friendPhoneInput type="tel" placeholder="Tap to enter demo number" autocomplete="off"
+            [value]="newFriendPhoneNumber()" (input)="newFriendPhoneNumber.set(friendPhoneInput.value)"
+            (click)="fillDemoPhoneNumber()">
+
+          <button type="submit" class="primary-button">Save friend</button>
+          <button type="button" class="secondary-button" (click)="closeAddFriendDialog()">Cancel</button>
+        </form>
+      </div>
+    </div>
+  }
 </div>
